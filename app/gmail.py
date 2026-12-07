@@ -38,7 +38,7 @@ class Gmail:
     def list_new_message_ids(self, max_results: int = 10) -> list[str]:
         response = self.users.messages().list(
             userId="me",
-            q=f"in:inbox is:unread -label:{PROCESSED_LABEL}",
+            q=f"in:inbox is:unread category:primary newer_than:2d -label:{PROCESSED_LABEL}",
             maxResults=max_results,
         ).execute()
         return [message["id"] for message in response.get("messages", [])]
