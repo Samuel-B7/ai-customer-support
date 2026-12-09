@@ -1,11 +1,19 @@
 from pydantic_ai import Agent
 
+from app.ai.retries import run_with_connection_retries
 from app.ai.schemas import Classification
 from app.config import settings
 
 INSTRUCTIONS = """
 You triage customer emails for Harbor & Pine, a home and outdoor store that sells on Amazon.
 Read the email thread and classify the latest customer message.
+
+Choose the section based on the customer's main reason for writing, not only the product mentioned:
+- returns, refunds, and warranty questions for any product: returns-and-warranty
+- delivery, tracking, and replacement-part transit: shipping
+- product questions or problems: the relevant product section
+- topics not covered by the sections: other
+Choose the section independently from needs_human; an escalation rule can apply to any section.
 
 Sections:
 - paddle-boards: inflatable paddle boards, sizes, inflation, leaks, fins, pumps, paddles, leashes
@@ -35,4 +43,7 @@ classifier = Agent(
 
 
 def classify(thread: str) -> Classification:
-    return classifier.run_sync(thread).output   
+    return run_with_connection_retries(
+        lambda: classifier.run_sync(thread).output,
+        "classifier",
+    )
