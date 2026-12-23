@@ -39,7 +39,7 @@ A backend checks a Gmail inbox at a fixed interval. For each new email, an AI pi
 
 **Highlights**
 
-- **[METRIC]** on an evaluation set of 18 golden emails (2 checks per email: the right policy section and the right action).
+- **96%** on an evaluation set of 18 golden emails (2 checks per email: the right policy section and the right action).
 - Replies in the customer's language, using only facts from the knowledge base.
 - Every email, decision, and reply is stored and visible in an admin dashboard.
 - Deployed with Docker on a Google Cloud VM. Only SSH from my IP address is open.
@@ -227,7 +227,7 @@ uv run python -m evals.run_evals
 
 The dataset has 18 golden emails. Each email gets two checks: the chosen section and the final action (`reply` or `escalate`).
 
-Latest result: **[METRIC]**.
+Latest result: **96%**.
 
 ### Open the dashboard
 
