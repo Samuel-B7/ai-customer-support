@@ -9,7 +9,6 @@
 ![Anthropic](https://img.shields.io/badge/Anthropic-Claude-D97757)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?logo=googlecloud&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 <!-- [SCREENSHOT_DASHBOARD] Add a screenshot of the dashboard: docs/images/dashboard.png -->
 <!-- ![Dashboard](docs/images/dashboard.png) -->
